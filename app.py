@@ -1,4 +1,5 @@
 import pandas as pd
+print('\n Initializing Session ...\n')
 
 database = []
 
@@ -16,7 +17,7 @@ def add():
         print('\nInvalid Phone Number. Returning to home screen')
     else:
         database.append([name.lower(),number])
-        print('New contact added succesfully\n')
+        print('\nNew contact added succesfully\n')
         print('Returning to home screen ...\n')
 def remove():
     name = input('Please enter the name of the contact you wish to remove: ')
@@ -35,7 +36,17 @@ def view():
     if home.lower() != 'yes':
         print('Press enter to return to the Home Screen')
         temp = input()
-
+def search():
+    name = input('Please enter the name of the contact: ')
+    sdata = []
+    for i in range(len(database)):
+        if name.lower() in database[i][0]:
+            sdata.append(database[i])
+    if len(sdata) <= 0:
+        print('Contact not found. Returning to Home Screen ...\n')
+    else:
+        print(pd.DataFrame(sdata, columns = ['Name','Number']))
+        ret = input('Press Enter to return to the Home Screen\n')
 close = True
 
 while close:
@@ -43,15 +54,20 @@ while close:
     print('1: Add a contact')
     print('2: Remove a contact')
     print('3: View all Contacts')
-    print('4: Exit\n')
-    choice = int(input('What would you like to do: '))
+    print('4: Search through Contacts')
+    print('5: Exit\n')
+    choice = input('What would you like to do: ')
     print('       \n')
-    if choice == 1:
+    if choice == '1':
         add()
-    elif choice == 2:
+    elif choice == '2':
         remove()
-    elif choice == 3:
+    elif choice == '3':
         view()
-    elif choice == 4:
+    elif choice == '4':
+        search()
+    elif choice == '5':
         print('Terminating session ...\n')
         close = False
+    else:
+        print('Invalid Input')
